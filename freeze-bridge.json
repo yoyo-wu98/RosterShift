@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-11T05:58:25.928726+00:00",
+  "hashes": {
+    "society.py": "c2033d384b88d9d100bcbaf2cfb046fd308c1eb915aa045695f3291aad60c06b",
+    "run.py": "e0cdd679a2526361cdccbc2268c4ce546d8f29c078b2050ccfe3a9ca9e6f10fb",
+    "legacy_tasks.py": "79835181921e1633428f1402b38073b7629e96161bfeffddf0c3d58246e7512f",
+    "bridge.py": "bc21ce31d89c2b705ff45fae369eb47729d8deee453219dd31ed116d1e6bea18",
+    "bridge-protocol.md": "94b2de383309925b80d9c7f4e8fdc42c91b89eb3a6994a11e1b67148419a4a9d"
+  }
+}

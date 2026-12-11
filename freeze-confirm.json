@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-11T06:01:14.859581+00:00",
+  "hashes": {
+    "society.py": "c2033d384b88d9d100bcbaf2cfb046fd308c1eb915aa045695f3291aad60c06b",
+    "run.py": "e0cdd679a2526361cdccbc2268c4ce546d8f29c078b2050ccfe3a9ca9e6f10fb",
+    "legacy_tasks.py": "79835181921e1633428f1402b38073b7629e96161bfeffddf0c3d58246e7512f",
+    "bridge.py": "bc21ce31d89c2b705ff45fae369eb47729d8deee453219dd31ed116d1e6bea18",
+    "confirm.py": "7babc8bd2378128e1278a27bdbbcd717515fabdb9a83c6826fbbcabc1d839e73",
+    "confirm-protocol.md": "73f6c570452537e93c58fdcff2c4fe9774bb0e42d6ac65d00784f129173abf5e"
+  }
+}

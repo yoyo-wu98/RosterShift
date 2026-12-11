@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-11T06:02:12.655365+00:00",
+  "hashes": {
+    "society.py": "c2033d384b88d9d100bcbaf2cfb046fd308c1eb915aa045695f3291aad60c06b",
+    "run.py": "e0cdd679a2526361cdccbc2268c4ce546d8f29c078b2050ccfe3a9ca9e6f10fb",
+    "appeals.py": "254c4b889e8a4a8c771c041e05075bd7c80e4c230e6310ffbd31a9b4d29f6358",
+    "signature.py": "f72e208aee890482db240daf9cecc4c7fa7ddfdc7f1e2b64791c9199a003106c",
+    "signature-protocol.md": "febc34693f739ab0322cf38be27af9280d1455ec2dc720440210e0b6c6a216c2"
+  }
+}

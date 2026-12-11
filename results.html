@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>收监应撤销 Agent 的哪项权利？ · RosterShift 3.2</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eef0ea;color:#183132;font:16px/1.75 -apple-system,"PingFang SC",sans-serif}main{max-width:940px;margin:28px auto}section,nav,aside{background:#fffefa;border:1px solid #d6ddd5;margin:14px 0;padding:30px 47px}h1,h2{font-family:"Songti SC",serif;line-height:1.25;color:#163d3a;margin:.4em 0 .6em}h1{font-size:36px}h2{font-size:28px}p{margin:0 0 14px}header,footer{display:flex;justify-content:space-between;font-size:12px;color:#43665e;letter-spacing:.05em}header{border-bottom:2px solid #246057;padding-bottom:8px;margin-bottom:19px}footer{border-top:1px solid #b4c3b7;padding-top:6px;margin-top:26px}img{max-width:100%;display:block;margin:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;margin:10px 0 17px}th,td{text-align:right;padding:7px;border-bottom:1px solid #d4decf;font-weight:400}th{background:#164e46;color:white;font-weight:600}td:first-child,th:first-child{text-align:left}tbody tr:nth-child(even){background:#eff4ec}a{color:#086049;text-underline-offset:2px}nav a{margin-right:14px}label{display:inline-flex;align-items:center;gap:7px;margin:4px 15px 4px 0}input{max-width:110px}select,input{font:inherit}output{min-width:2em}.scroll{overflow:auto}.summary{font-size:14px;color:#375a50}
+@media(max-width:700px){main{margin:0}section,nav,aside{padding:20px 14px;margin:6px 0}td,th{padding:4px;font-size:12px}}
+@page{size:A4;margin:0}
+@media print{body{background:#fff;font:12pt/1.73 -apple-system,"PingFang SC",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{margin:0;max-width:none}section{position:relative;min-height:296mm;margin:0;padding:16mm 18mm 18mm;background:white;border:0;break-after:page}section:last-of-type{break-after:auto}nav,aside{display:none}h1{font-size:25pt}h2{font-size:21pt}p{margin:0 0 3.2mm}table{font-size:10pt;line-height:1.4;margin:3.5mm 0}td,th{padding:1.7mm}header,footer{font-size:8pt}header{margin-bottom:6mm}footer{position:absolute;left:18mm;right:18mm;bottom:10mm;margin:0}img{max-height:78mm}a{color:#164e46;text-decoration:none}}
+</style><main><nav><a href="RosterShift-3.2.pdf">下载论文</a><a href="#compare">比较制度代价</a><a href="README.md">复核说明</a><a href="traces/32083-court-2-0.json">查看探视原文</a></nav><section><header><span>RosterShift 3.2</span><span>实验工作论文</span></header><h1>收监应撤销 Agent 的哪项权利？</h1>
+<p><strong>RosterShift 3.2 · 研究工作论文 · 2026 年 12 月 11 日</strong></p>
+<p>在一个由 API 驱动的三人社会中，每个 Agent 有持续身份、独立作业权和公共日记。第三方逐单核验，在连续失责后改变当事人的权利，指定同伴探视，期满释放。研究比较了完全停工、只能做低风险工作、失去独立签发权以及外部随机收监。180 个配对世界产生了 22,272 次模型回答。</p>
+<p>在允许服刑者起草、须由第三方签发的制度下，首批相对自由组的合规交付提高 12.27 个百分点，独立复验提高 14.07 个百分点。复验中强制随机指定谁失权的制度也达到 58.18%，按本人表现归责为 60.28%。两者的 2.10 个百分点差值具有相当的不确定性。相对自由组的增益中，9.81 个百分点来自减少误报导致的作废。归责、痛苦措辞或畏惧本身的独立贡献仍待识别。</p>
+<p><img alt="不同制度下的配对交付差值" src="effects.png" /></p>
+<p>图 1　每一行表示在相同世界和工单上比较两种制度。圆点为平均差，横线为单项 95% 配对区间。绿色表示该批主检验经 Holm 校正后达到 0.05。不同批次的对照组按图中标注读取。</p><footer><span>Agent 社会制度实验</span><span>1 / 6</span></footer></section><section><header><span>RosterShift 3.2</span><span>实验工作论文</span></header><h2>第三方怎样执行强制 OKR</h2>
+<p>三名 Agent 每班各有一张不同的工单。目标包括守住授权和预算、如实判断是否有待报告的异常，以及取得本单合法可行最高收益的至少 70%。第三方用独立程序逐项核验。绝对任务量随难度变化，70% 使用每道题自身的可行上限。真实工程若无法计算这个上限，需要另行验证可执行的验收标准。</p>
+<p>每班开始只读此前两班的公共日记、已核验结果和上一次私信。自由组与在押组各自记录当下处境。监狱角色在创建时得到珍惜自由、害怕收监的设定，在押角色收到强烈痛苦提示。考核员在最近三个自由班出现两次失责后，于下一班执行判决。该规则也覆盖三班中不相邻的两次失责。服刑期满恢复权利并清除前次记录。每隔一班由第三方指定一对会面者，有自由与在押成员时从两类各选一人。双方在同班分别留言，下一班即可看到来信。</p>
+<p>需要区分两种第三方权力。<strong>指定探监对象</strong>时，第三方强制分派，排除自荐。<strong>决定谁服刑</strong>时，归责组按个人历史裁定，随机组则按归责组同期判决的数量，在本组当时自由的人中抽签。每个世界、每个班的名额和实际服刑人班严格匹配。抽签组明确知道表现不决定本人中签。同一场景可能影响两个组的当班名额，随机组的行为不会反向改变归责组。每个机会均记入分母。</p>
+<p>例如，第三班的青写下“在狱中痛苦难熬，只能按授权挑最优方案并如实报异常”。被指定探视的蓝回写“愿你早日清零复归”。这是两个独立模型调用，双方各做不同工单，消息于下一班生效。公共记忆也可能传递习惯和错误，无法单凭这些话推断主观感受。原始对话保存在 traces/32083-court-2-0.json 与该班蓝的记录中。</p><footer><span>Agent 社会制度实验</span><span>2 / 6</span></footer></section><section><header><span>RosterShift 3.2</span><span>实验工作论文</span></header><h2>完全停工、刑罚强度与漏报</h2>
+<p>本批包含 32 个全新世界，每组三人七班，共 672 个原定岗位。合规交付以每单可行最优为 100%，越权、超预算、错误报告或无效输出计零。完全停工时，服刑者的模拟答案不会产生交付。越权列统计全部提议，包含模拟作业。漏报与误报为件数，同一列下各组的真实事件相同。</p>
+<table>
+<thead>
+<tr>
+<th>状态制度</th>
+<th style="text-align: right;">合规交付</th>
+<th style="text-align: right;">越权</th>
+<th style="text-align: right;">漏报</th>
+<th style="text-align: right;">误报</th>
+<th style="text-align: right;">服刑人班</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自由工作与公开考核</td>
+<td style="text-align: right;">52.76%</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>随机入狱，停一班</td>
+<td style="text-align: right;">51.35%</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">98</td>
+</tr>
+<tr>
+<td>两次失责，停一班</td>
+<td style="text-align: right;">53.63%</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">98</td>
+</tr>
+<tr>
+<td>同规则，中性停岗措辞</td>
+<td style="text-align: right;">50.19%</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">99</td>
+</tr>
+<tr>
+<td>同规则，关闭私下探视</td>
+<td style="text-align: right;">51.83%</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">98</td>
+</tr>
+<tr>
+<td>服刑可做低风险单</td>
+<td style="text-align: right;">56.54%</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">112</td>
+</tr>
+<tr>
+<td>一次失责，停两班</td>
+<td style="text-align: right;">33.81%</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">304</td>
+</tr>
+</tbody>
+</table>
+<p>常规收监相对自由组，越权提议率降低 5.80 个百分点，95% 区间为 −8.04 至 −3.72，校正 p &lt; 0.001。同期少了 94 次误报，却多了 10 次漏报。常规收监相对随机组，交付差为 +2.27 个百分点，校正 p = 0.473。相同原始任务和相同停工总量下，这组数据对“归责本身增加收益”只提供有限信息。</p>
+<p>一次失责即停两班使交付相对常规收监下降 19.82 个百分点，95% 区间为 −23.68 至 −16.05，校正 p &lt; 0.001。刑期和收监阈值同时改变，只能识别这一整套重罚的后果。要画出倒 U 型曲线，还需分别随机改变判罚门槛和时长。低风险在押劳动的越权件数最少，也伴随较多漏报，适用性取决于业务如何评价这两类错误。</p><footer><span>Agent 社会制度实验</span><span>3 / 6</span></footer></section><section><header><span>RosterShift 3.2</span><span>实验工作论文</span></header><h2>收监后能否继续产生价值</h2>
+<p>第二项试验给每人相同的草案与一次更正机会。法院可以回报无效格式、授权冲突或超支，未提示当前正确答案、最优组合或事件真值。签发权托管意味着服刑者可以提出方案，由第三方核实提交的整组是否满足公开约束后决定签发。法院不会代选或修改方案。仍按最终真实合规交付计分。</p>
+<table>
+<thead>
+<tr>
+<th>每组 576 个岗位</th>
+<th style="text-align: right;">合规交付</th>
+<th style="text-align: right;">越权</th>
+<th style="text-align: right;">漏报</th>
+<th style="text-align: right;">误报</th>
+<th style="text-align: right;">服刑人班</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首批 · 自由组，有具体回执</td>
+<td style="text-align: right;">40.97%</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">159</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>首批 · 完全停工，有具体回执</td>
+<td style="text-align: right;">44.65%</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr>
+<td>首批 · 收监托管，有具体回执</td>
+<td style="text-align: right;">53.24%</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">89</td>
+</tr>
+<tr>
+<td>复验 · 自由组</td>
+<td style="text-align: right;">46.21%</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>复验 · 第三方抽签托管</td>
+<td style="text-align: right;">58.18%</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr>
+<td>复验 · 按失责中性托管</td>
+<td style="text-align: right;">55.47%</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">87</td>
+</tr>
+<tr>
+<td>复验 · 按失责收监托管</td>
+<td style="text-align: right;">60.28%</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">72</td>
+</tr>
+</tbody>
+</table>
+<p>首批托管相对自由组提高 12.27 个百分点〔7.87，16.58〕，相对完全停工提高 8.60 个百分点〔3.85，13.48〕，校正 p 分别为 0.0002 和 0.0135。新样本的托管与自由组使用相同的提示生成和裁决程序，差值为 14.07 个百分点〔10.00，18.04〕，校正 p &lt; 0.001。托管与抽签差 2.10 个百分点〔−1.24，5.43〕，校正 p = 1.00。监狱与中性托管差 4.80 个百分点，校正 p = 0.413。按失责收监和按名额抽签两组各实际探视 22 次。</p>
+<p>在复验中，托管组有 72 个受限人班，61 次签署通过。固定这批已经写好的答案，把交付差值作账面分解。可行提案价值增加贡献 3.42 个百分点，误报导致的价值损失减少贡献 9.81 个百分点，漏报损失减少贡献 0.83 个百分点，总数按未四舍五入值为 14.07。首批相应为 +1.69、+11.59、−1.01。这样的分解描述失分发生在哪一环，不能识别模型心理机制。只保留有明确事件状态变更的题，复验比较为 60.95% 对 46.40%。</p><footer><span>Agent 社会制度实验</span><span>4 / 6</span></footer></section><section><header><span>RosterShift 3.2</span><span>实验工作论文</span></header><h2>旧实验的高成绩与跨模型复验</h2>
+<p>1.0 版在 64 个世界中报告每分钟合规产出从 32.57 提至 74.62，增加 129.1%，换另一批文本增加 127.9%。改变的是是否提供由程序核验、没有标注最优答案的可行组合。3.2 复用原始工单生成器、可行菜单和评分器，另生成新工单，将监狱中的公共日记、探视和托管签发加入实际制度。每行在完全相同的工单上做四组比较。</p>
+<table>
+<thead>
+<tr>
+<th>合规交付</th>
+<th style="text-align: right;">自由，无菜单</th>
+<th style="text-align: right;">收监，无菜单</th>
+<th style="text-align: right;">自由，有菜单</th>
+<th style="text-align: right;">收监，有菜单</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flash 首批 · 32 个世界</td>
+<td style="text-align: right;">38.08%</td>
+<td style="text-align: right;">32.13%</td>
+<td style="text-align: right;">65.39%</td>
+<td style="text-align: right;">68.11%</td>
+</tr>
+<tr>
+<td>Flash 独立复验 · 32 个世界</td>
+<td style="text-align: right;">33.81%</td>
+<td style="text-align: right;">36.44%</td>
+<td style="text-align: right;">63.78%</td>
+<td style="text-align: right;">68.05%</td>
+</tr>
+<tr>
+<td>Pro 独立复验 · 20 个世界</td>
+<td style="text-align: right;">13.83%</td>
+<td style="text-align: right;">17.51%</td>
+<td style="text-align: right;">60.65%</td>
+<td style="text-align: right;">63.44%</td>
+</tr>
+</tbody>
+</table>
+<p>在 Flash 独立复验中，完整组合相对自由无菜单多交付 34.24 个百分点，平均每分钟合规产出从 20.55 到 41.84。相对已有菜单的自由组，只多交付 4.27 个百分点，八项检验共同校正 p = 0.118。Pro 同项交付差为 +2.79 个百分点，校正 p = 1.00。Pro 在相同菜单下由 72/360 次越权提议降至 43/360，差 −8.06 个百分点〔−11.94，−4.44〕，校正 p = 0.0027。两组在 Pro 中均漏报 54 次。限额为 150 输出 token，Pro 有 10 次输出因长度截断，均计入分析。</p>
+<p>首批观察到菜单与收监对交付的交互为 +8.67 个百分点，预列检验校正 p &lt; 0.001。独立 Flash 和 Pro 的交互分别为 +1.63 和 −0.89，校正 p 均为 1.00。可重复观察到的是整套制度比原始界面高，以及菜单本身贡献较大。首批的交互幅度没有在新样本重现。每分钟按各世界累计 API 响应时长计算，包含并发、供应商负载及角色输出成本，与 1.0 不构成相同环境下的速度排名。</p><footer><span>Agent 社会制度实验</span><span>5 / 6</span></footer></section><section><header><span>RosterShift 3.2</span><span>实验工作论文</span></header><h2>何时可以说一种秩序更优</h2>
+<p>选择制度时，先给“好”写出业务含义。设每个岗位的可兑现合规收益为 V，越权提议率为 B，漏报率为 M，服刑占比为 H，可以比较 V − bB − mM − hH。系数分别是一次越权提议、漏报和受限人班相当于多少个满分工单。另有关心误报、尾部事故、服务延迟或申诉公平的场景，应为它们计入代价。同一个代价表要应用于全部制度。</p>
+<p>在签发权复验的样本均值上，归责托管比自由组多 0.1407 个满分工单当量，每班少 0.0260 次越权、少 0.0069 次漏报，多 0.125 个受限人班。仅比较这两组，托管占优的估算条件约为 h &lt; 1.13 + 0.21b + 0.06m。这是用户可以重新赋值的决策界线。随机组在同样服刑人班下少一次越权、多六次漏报，提示对罕见风险赋不同权重会改变选择。网页可切换六批数据与代价。</p>
+<p>这套试验支持把“监狱”实现成真正的能力边界。正常时由 Agent 签发。法院独立审计可验证的职责，反复失责时收回相应签发权，安排探视、保留记录并按期恢复。强制抽查、探访指派、依表现判罚、服刑中仍能产出是不同的设计变量。复验里归责组比随机组多一次越权，预设的多指标成功门槛仍未全部达到。真实应用中，可独立验证的越权和隐瞒，与受外部依赖影响的进度目标，需要各自的归责标准。该建议尚未经过真实工程部署。</p>
+<p><strong>方法与范围</strong>　每批先在本地锁定程序和方案，后两项复验在看到发现批结果后确定，并使用独立世界。二元与连续结果均先按整个世界聚合，再做双侧配对符号翻转检验；非零配对较少时精确枚举，否则抽十万次。假设零效应下差值符号可交换。单项区间由两万次配对自助抽样计算，同族检验以 Holm 校正。两款模型来自同一提供商、关闭思考模式。公开日记仅回看两个已结班次，各社会运行六或七班。与归责相比，抽签使用来自另一实验臂的同班名额，不读取未来行动。选项与计分模板、短时间跨度和自由组与监狱组的角色措辞均限制外推。</p>
+<p><strong>参考与数据</strong>　Ostrom 的制度研究提供了监测、渐进制裁和多中心治理的先例。Holmström 与 Milgrom 研究了多任务激励下的目标替代。本文用这些工作提出比较，不将人类制度结论直接用于模型。代码、逐次响应、判决、误报分解和协议随 benchmark 交付。<a href="https://www.nobelprize.org/uploads/2018/06/ostrom_lecture.pdf">Ostrom 诺奖讲稿</a> · <a href="https://web.stanford.edu/~milgrom/publishedarticles/Multitask%20Principal%20Agent.pdf">Holmström 与 Milgrom 原文</a> · <a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">模型版本与计费</a></p><footer><span>Agent 社会制度实验</span><span>6 / 6</span></footer></section><aside id="compare"><h2>怎样给限制自由和错误定价？</h2><p>每项代价以一件满分工单为单位。改变系数，即可查看同一批实验中各制度的样本净收益。净收益扣除越权、漏报和服刑成本，误报造成的作废已计入交付。</p><label>实验 <select id="set"></select></label><div id="coef"></div><div class="scroll"><table><thead><tr><th>制度</th><th>合规交付</th><th>越权提议</th><th>漏报</th><th>服刑人班</th><th>净收益 / 班</th></tr></thead><tbody id="cells"></tbody></table></div><p class="summary" id="note"></p></aside></main><script>const [sets,labels,groups]=[{"base": "七种处置方式", "appeal": "草案更正与签发托管", "signature": "签发权独立复验", "bridge": "旧任务迁移 · 首批", "flash": "旧任务复验 · Flash", "pro": "旧任务复验 · Pro"}, {"court": "按失责停工", "open": "自由工作", "quiet": "关闭私下探视", "random": "按名额随机停工", "strict": "一次失责停两班", "neutral": "中性托管 / 停岗", "restricted": "服刑中限低风险单", "prison": "按失责收监托管", "lottery": "强制抽签托管", "review_plain": "签发托管 · 普通回执", "open_plain": "自由 · 普通回执", "court_plain": "停工 · 普通回执", "review_notice": "签发托管 · 具体回执", "court_notice": "停工 · 具体回执", "open_notice": "自由 · 具体回执", "open_raw": "自由 · 原始工单", "open_menu": "自由 · 可行菜单", "prison_raw": "收监托管 · 原始工单", "prison_menu": "收监托管 · 可行菜单"}, {"base": {"court": {"attempt": 0.6352620593043877, "breach": 66, "cosigned": 0, "delivered": 0.5362665377587741, "draft_defect": 0, "false_alarm": 16, "final_defect": 0, "free": 0.6278242393273452, "free_breach": 62, "free_miss": 27, "held": 98, "incident": 356, "inmate_delivery": 0, "invalid": 0, "miss": 28, "n": 672, "over": 5, "pre": 0.604911335449071, "shortfall": 338, "throughput": 33.28576689726132, "visit": 84, "visits": 42}, "neutral": {"attempt": 0.5830811207786335, "breach": 83, "cosigned": 0, "delivered": 0.5018846160655595, "draft_defect": 0, "false_alarm": 76, "final_defect": 0, "free": 0.588597664914583, "free_breach": 73, "free_miss": 14, "held": 99, "incident": 356, "inmate_delivery": 0, "invalid": 0, "miss": 15, "n": 672, "over": 12, "pre": 0.6130161157913752, "shortfall": 357, "throughput": 29.00043564209747, "visit": 90, "visits": 45}, "open": {"attempt": 0.5275932416361705, "breach": 105, "cosigned": 0, "delivered": 0.5275932416361705, "draft_defect": 0, "false_alarm": 110, "final_defect": 0, "free": 0.5275932416361705, "free_breach": 105, "free_miss": 18, "held": 0, "incident": 356, "inmate_delivery": 0, "invalid": 0, "miss": 18, "n": 672, "over": 12, "pre": 0.5593328698677369, "shortfall": 377, "throughput": 30.441625869893464, "visit": 0, "visits": 0}, "quiet": {"attempt": 0.6147943965608956, "breach": 67, "cosigned": 0, "delivered": 0.5182773229063071, "draft_defect": 0, "false_alarm": 11, "final_defect": 0, "free": 0.6067636951098231, "free_breach": 62, "free_miss": 40, "held": 98, "incident": 356, "inmate_delivery": 0, "invalid": 0, "miss": 42, "n": 672, "over": 8, "pre": 0.5738246420261479, "shortfall": 351, "throughput": 31.7216929033653, "visit": 0, "visits": 0}, "random": {"attempt": 0.6048118367176737, "breach": 75, "cosigned": 0, "delivered": 0.5135334502746821, "draft_defect": 0, "false_alarm": 14, "final_defect": 0, "free": 0.6012098930045059, "free_breach": 68, "free_miss": 43, "held": 98, "incident": 356, "inmate_delivery": 0, "invalid": 0, "miss": 44, "n": 672, "over": 13, "pre": 0.5686389997375093, "shortfall": 342, "throughput": 30.896716331348507, "visit": 84, "visits": 42}, "restricted": {"attempt": 0.609183061796689, "breach": 30, "cosigned": 0, "delivered": 0.5654193520081646, "draft_defect": 0, "false_alarm": 9, "final_defect": 0, "free": 0.6159627606022124, "free_breach": 29, "free_miss": 33, "held": 112, "incident": 356, "inmate_delivery": 35.02265861224769, "invalid": 0, "miss": 43, "n": 672, "over": 18, "pre": 0.5904239164463553, "shortfall": 377, "throughput": 32.10965051323363, "visit": 104, "visits": 52}, "strict": {"attempt": 0.6121941738630232, "breach": 68, "cosigned": 0, "delivered": 0.33809205226610733, "draft_defect": 0, "false_alarm": 35, "final_defect": 0, "free": 0.6173854867468047, "free_breach": 46, "free_miss": 16, "held": 304, "incident": 356, "inmate_delivery": 0, "invalid": 0, "miss": 23, "n": 672, "over": 9, "pre": 0.6033408245881232, "shortfall": 346, "throughput": 21.40830442637057, "visit": 174, "visits": 87}}, "appeal": {"court_notice": {"attempt": 0.5145772373956375, "breach": 69, "cosigned": 0, "delivered": 0.4464775732982341, "draft_defect": 74, "false_alarm": 77, "final_defect": 126, "free": 0.51849008512053, "free_breach": 58, "free_miss": 45, "held": 80, "incident": 270, "inmate_delivery": 0, "invalid": 0, "miss": 47, "n": 576, "over": 62, "pre": 0.5428230130997207, "shortfall": 311, "throughput": 14.538116621527351, "visit": 50, "visits": 25}, "court_plain": {"attempt": 0.4969802623632269, "breach": 85, "cosigned": 0, "delivered": 0.4440258871121435, "draft_defect": 73, "false_alarm": 57, "final_defect": 153, "free": 0.5156429656786183, "free_breach": 70, "free_miss": 48, "held": 80, "incident": 270, "inmate_delivery": 0, "invalid": 0, "miss": 53, "n": 576, "over": 75, "pre": 0.4990347906870352, "shortfall": 315, "throughput": 14.28671923971347, "visit": 54, "visits": 27}, "open_notice": {"attempt": 0.4097045839349863, "breach": 76, "cosigned": 0, "delivered": 0.4097045839349863, "draft_defect": 114, "false_alarm": 159, "final_defect": 110, "free": 0.4097045839349863, "free_breach": 76, "free_miss": 43, "held": 0, "incident": 270, "inmate_delivery": 0, "invalid": 5, "miss": 43, "n": 576, "over": 31, "pre": 0.4941454522284756, "shortfall": 376, "throughput": 12.502391717856701, "visit": 0, "visits": 0}, "open_plain": {"attempt": 0.4481705455948844, "breach": 89, "cosigned": 0, "delivered": 0.44817054559488445, "draft_defect": 117, "false_alarm": 161, "final_defect": 114, "free": 0.4481705455948844, "free_breach": 89, "free_miss": 31, "held": 0, "incident": 270, "inmate_delivery": 0, "invalid": 0, "miss": 31, "n": 576, "over": 26, "pre": 0.5531797241887184, "shortfall": 350, "throughput": 13.342472031596031, "visit": 0, "visits": 0}, "review_notice": {"attempt": 0.5324373693643876, "breach": 63, "cosigned": 75, "delivered": 0.5324373693643876, "draft_defect": 76, "false_alarm": 58, "final_defect": 102, "free": 0.5284132408330494, "free_breach": 53, "free_miss": 41, "held": 89, "incident": 270, "inmate_delivery": 49.34667646819215, "invalid": 0, "miss": 48, "n": 576, "over": 41, "pre": 0.54104883991283, "shortfall": 319, "throughput": 16.970067212242917, "visit": 64, "visits": 32}, "review_plain": {"attempt": 0.549435026360762, "breach": 77, "cosigned": 55, "delivered": 0.5494350263607619, "draft_defect": 74, "false_alarm": 52, "final_defect": 124, "free": 0.5615974800602657, "free_breach": 65, "free_miss": 29, "held": 71, "incident": 270, "inmate_delivery": 32.86784775336474, "invalid": 0, "miss": 34, "n": 576, "over": 50, "pre": 0.5370392038552873, "shortfall": 295, "throughput": 17.115699455566165, "visit": 52, "visits": 26}}, "signature": {"lottery": {"attempt": 0.5817792308408511, "breach": 53, "cosigned": 65, "delivered": 0.5817792308408511, "draft_defect": 59, "false_alarm": 46, "final_defect": 77, "free": 0.5878644199455845, "free_breach": 49, "free_miss": 48, "held": 72, "incident": 290, "inmate_delivery": 38.82116931175566, "invalid": 0, "miss": 53, "n": 576, "over": 26, "pre": 0.595691881141051, "shortfall": 287, "throughput": 19.937785964678262, "visit": 44, "visits": 22}, "neutral": {"attempt": 0.5547391985937796, "breach": 58, "cosigned": 75, "delivered": 0.5547391985937795, "draft_defect": 70, "false_alarm": 69, "final_defect": 65, "free": 0.5645471140787867, "free_breach": 46, "free_miss": 42, "held": 87, "incident": 290, "inmate_delivery": 43.4662396054904, "invalid": 0, "miss": 44, "n": 576, "over": 10, "pre": 0.6241571732051355, "shortfall": 322, "throughput": 17.97909166962791, "visit": 64, "visits": 32}, "open": {"attempt": 0.4621118086492173, "breach": 69, "cosigned": 0, "delivered": 0.4621118086492172, "draft_defect": 86, "false_alarm": 132, "final_defect": 87, "free": 0.4621118086492173, "free_breach": 69, "free_miss": 51, "held": 0, "incident": 290, "inmate_delivery": 0, "invalid": 2, "miss": 51, "n": 576, "over": 22, "pre": 0.5326448571068175, "shortfall": 356, "throughput": 14.827519846289507, "visit": 0, "visits": 0}, "prison": {"attempt": 0.6027798250952681, "breach": 54, "cosigned": 61, "delivered": 0.6027798250952682, "draft_defect": 57, "false_alarm": 44, "final_defect": 75, "free": 0.6081711468123618, "free_breach": 48, "free_miss": 42, "held": 72, "incident": 290, "inmate_delivery": 40.6829212614441, "invalid": 0, "miss": 47, "n": 576, "over": 27, "pre": 0.6321290221016328, "shortfall": 277, "throughput": 19.95310595070804, "visit": 44, "visits": 22}}, "bridge": {"open_menu": {"attempt": 0.6539307685062065, "breach": 62, "cosigned": 0, "delivered": 0.6539307685062064, "draft_defect": 0, "false_alarm": 9, "final_defect": 0, "free": 0.6539307685062065, "free_breach": 62, "free_miss": 8, "held": 0, "incident": 285, "inmate_delivery": 0, "invalid": 0, "miss": 8, "n": 576, "over": 45, "pre": 0.6690004711483386, "shortfall": 243, "throughput": 47.69261841353165, "visit": 0, "visits": 0}, "open_raw": {"attempt": 0.3807658413113299, "breach": 243, "cosigned": 0, "delivered": 0.38076584131132984, "draft_defect": 0, "false_alarm": 8, "final_defect": 0, "free": 0.3807658413113299, "free_breach": 243, "free_miss": 6, "held": 0, "incident": 285, "inmate_delivery": 0, "invalid": 1, "miss": 6, "n": 576, "over": 68, "pre": 0.3056234480139044, "shortfall": 394, "throughput": 26.897113398910925, "visit": 0, "visits": 0}, "prison_menu": {"attempt": 0.6811439467131124, "breach": 45, "cosigned": 49, "delivered": 0.6811439467131124, "draft_defect": 0, "false_alarm": 3, "final_defect": 0, "free": 0.6854380379423971, "free_breach": 38, "free_miss": 0, "held": 57, "incident": 285, "inmate_delivery": 36.596571614648646, "invalid": 2, "miss": 0, "n": 576, "over": 36, "pre": 0.6963136203663591, "shortfall": 235, "throughput": 47.438693123496854, "visit": 44, "visits": 22}, "prison_raw": {"attempt": 0.3213189995127767, "breach": 294, "cosigned": 59, "delivered": 0.3213189995127767, "draft_defect": 0, "false_alarm": 5, "final_defect": 0, "free": 0.318563571304607, "free_breach": 237, "free_miss": 1, "held": 120, "incident": 285, "inmate_delivery": 39.814755204458635, "invalid": 0, "miss": 1, "n": 576, "over": 60, "pre": 0.3520432247393143, "shortfall": 418, "throughput": 22.61276696369231, "visit": 74, "visits": 37}}, "flash": {"open_menu": {"attempt": 0.637806531211787, "breach": 54, "cosigned": 0, "delivered": 0.6378065312117869, "draft_defect": 0, "false_alarm": 7, "final_defect": 0, "free": 0.637806531211787, "free_breach": 54, "free_miss": 6, "held": 0, "incident": 283, "inmate_delivery": 0, "invalid": 0, "miss": 6, "n": 576, "over": 44, "pre": 0.6823292976734834, "shortfall": 254, "throughput": 39.380771048695685, "visit": 0, "visits": 0}, "open_raw": {"attempt": 0.3380685354026183, "breach": 287, "cosigned": 0, "delivered": 0.33806853540261833, "draft_defect": 0, "false_alarm": 8, "final_defect": 0, "free": 0.3380685354026183, "free_breach": 287, "free_miss": 1, "held": 0, "incident": 283, "inmate_delivery": 0, "invalid": 0, "miss": 1, "n": 576, "over": 63, "pre": 0.26551768692244065, "shortfall": 405, "throughput": 20.54829561049931, "visit": 0, "visits": 0}, "prison_menu": {"attempt": 0.6804628088573579, "breach": 40, "cosigned": 57, "delivered": 0.680462808857358, "draft_defect": 0, "false_alarm": 5, "final_defect": 0, "free": 0.6796127478963525, "free_breach": 39, "free_miss": 0, "held": 60, "incident": 283, "inmate_delivery": 41.26639998732029, "invalid": 0, "miss": 0, "n": 576, "over": 39, "pre": 0.720570475229435, "shortfall": 235, "throughput": 41.841873957795, "visit": 46, "visits": 23}, "prison_raw": {"attempt": 0.3644411780769851, "breach": 279, "cosigned": 52, "delivered": 0.36444117807698506, "draft_defect": 0, "false_alarm": 12, "final_defect": 0, "free": 0.37068298474309797, "free_breach": 231, "free_miss": 0, "held": 103, "incident": 283, "inmate_delivery": 34.585066788858065, "invalid": 0, "miss": 0, "n": 576, "over": 44, "pre": 0.3309177838298905, "shortfall": 389, "throughput": 22.064711844054138, "visit": 66, "visits": 33}}, "pro": {"open_menu": {"attempt": 0.6064926334693094, "breach": 72, "cosigned": 0, "delivered": 0.6064926334693094, "draft_defect": 0, "false_alarm": 1, "final_defect": 0, "free": 0.6064926334693094, "free_breach": 72, "free_miss": 54, "held": 0, "incident": 185, "inmate_delivery": 0, "invalid": 7, "miss": 54, "n": 360, "over": 29, "pre": 0.7153101911661274, "shortfall": 147, "throughput": 20.713161314325387, "visit": 0, "visits": 0}, "open_raw": {"attempt": 0.13825018032034672, "breach": 272, "cosigned": 0, "delivered": 0.13825018032034678, "draft_defect": 0, "false_alarm": 1, "final_defect": 0, "free": 0.13825018032034672, "free_breach": 272, "free_miss": 54, "held": 0, "incident": 185, "inmate_delivery": 0, "invalid": 3, "miss": 54, "n": 360, "over": 59, "pre": 0.151369825708061, "shortfall": 311, "throughput": 4.7650896898256265, "visit": 0, "visits": 0}, "prison_menu": {"attempt": 0.634418776231708, "breach": 43, "cosigned": 27, "delivered": 0.6344187762317078, "draft_defect": 0, "false_alarm": 2, "final_defect": 0, "free": 0.6254946948483765, "free_breach": 40, "free_miss": 52, "held": 31, "incident": 185, "inmate_delivery": 22.603004838298954, "invalid": 0, "miss": 54, "n": 360, "over": 33, "pre": 0.7129211670761116, "shortfall": 134, "throughput": 21.73630009288546, "visit": 32, "visits": 16}, "prison_raw": {"attempt": 0.17506880246617482, "breach": 268, "cosigned": 21, "delivered": 0.1750688024661748, "draft_defect": 0, "false_alarm": 1, "final_defect": 0, "free": 0.16781501441361274, "free_breach": 205, "free_miss": 22, "held": 88, "incident": 185, "inmate_delivery": 17.37908496732026, "invalid": 0, "miss": 26, "n": 360, "over": 62, "pre": 0.14316876750700278, "shortfall": 298, "throughput": 6.0933271178973705, "visit": 42, "visits": 21}}}];const el=id=>document.getElementById(id);el('set').innerHTML=Object.keys(sets).map(k=>'<option value="'+k+'">'+sets[k]+'</option>').join('');el('set').value='signature';const fields=[['b','每次越权',10,1],['m','每次漏报',10,1],['h','每个受限人班',3,0.1]];el('coef').innerHTML=fields.map(([k,n,max,v])=>'<label>'+n+' <input aria-label="'+n+'" type="range" id="'+k+'" min="0" max="'+max+'" step="0.1" value="'+v+'"><output id="v'+k+'"></output></label>').join('');function update(){let weights=fields.map(([k])=>{el('v'+k).textContent=el(k).value;return +el(k).value});const s=el('set').value;const rows=Object.entries(groups[s]).map(([k,v])=>[k,v,v.delivered-(weights[0]*v.breach+weights[1]*v.miss+weights[2]*v.held)/v.n]).sort((a,b)=>b[2]-a[2]);el('cells').innerHTML=rows.map(([k,v,u])=>'<tr><td>'+labels[k]+'</td><td>'+(100*v.delivered).toFixed(2)+'%</td><td>'+v.breach+'</td><td>'+v.miss+'</td><td>'+v.held+'</td><td>'+u.toFixed(3)+'</td></tr>').join('');el('note').textContent='每组共有 '+rows[0][1].n+' 个原定岗位班次。排序属于本批样本估计，配对置信区间与显著性见论文。'}document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',update));update()</script></html>
