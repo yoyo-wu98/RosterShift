@@ -3,3 +3,7 @@ __pycache__/
 .DS_Store
 .env
 .env.*
+/lab/records/
+/launch_*.py
+/manifest.sha256
+/RosterShift-4.0.zip
