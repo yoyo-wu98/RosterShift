@@ -1,0 +1,7 @@
+# RosterShift
+
+Does an agent perform better after seeing another agent lose the right to act independently? RosterShift simulates three persistent workers, a shared diary, scheduled visits and a third-party adjudicator. A shift can end in full suspension or in the loss of signing authority. In the latter case the worker can still draft a proposal.
+
+In the 3.2 holdout, each regime received the same 576 opportunities across 32 simulated worlds. Realized, compliant value averaged 46.21% under open work, 58.18% under mandatory random restrictions, and 60.28% under performance-contingent restrictions. The latter two had the same 72 restricted worker-shifts. Their paired difference was 2.10 percentage points, with a 95% interval of −1.24 to +5.43. Changes in false reports accounted for much of the open-work contrast. Chapter-level comparisons in the [Chinese working paper](../论文.md) document the differing procedures and endpoints.
+
+Download the [complete archive](https://github.com/yoyo-wu98/RosterShift/releases/download/v3.2/RosterShift-3.2.zip), extract it, enter RosterShift-3.2 and run `python3 -B verify.py` with Python 3.10 or newer. Use `python3 -B verify.py --stats` with NumPy 2.1.3 to rebuild the statistics. Both checks run offline. The Git checkout includes only two example traces. The full release contains all 22,272 responses. Costs and effect sizes describe these simulated tasks.

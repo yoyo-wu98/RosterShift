@@ -1,24 +1,32 @@
-# RosterShift 3.2
+# 如何复核 RosterShift
 
-[中文工作论文](RosterShift-3.2.pdf)　[逐组结果和代价比较](results.html)　[论文文本](论文.md)
+## 从零开始重放 3.2 版
 
-此研究包还原了有强制考核、公共记忆、定期探视、可执行收监与期满复归的三人 Agent 社会。每个 Agent 每班取得相同的作答机会。完整收监组失去交付权，签发权托管组的在押草案须经第三方签署，随机收监组由第三方强制抽人。每条轨迹保留完整提示和可见响应。数据均为模拟工单。研究包未包含密钥和账户信息。
-
-## 离线运行
-
-使用 Python 3.10 或更新版本，在本目录执行以下命令即可重建逐班提示、判决、探访、交付与统计。不要使用关闭断言的 -O 模式。第一条仅依赖标准库，第二条还需 NumPy 2.1.3。两者均不进行网络访问。
+请下载带版本号的[完整 ZIP](https://github.com/yoyo-wu98/RosterShift/releases/download/v3.2/RosterShift-3.2.zip) 与[校验文件](https://github.com/yoyo-wu98/RosterShift/releases/download/v3.2/Archive.sha256)。两个文件放在同一目录。GitHub 自动生成的源码包只带两条原始记录。以下命令适用于 macOS，Linux 可将首行换成 `sha256sum -c Archive.sha256`。
 
 ```sh
+shasum -a 256 -c Archive.sha256
+unzip RosterShift-3.2.zip
+cd RosterShift-3.2
 python3 -B verify.py
-python3 -B verify.py --stats
 ```
 
-各个研究的原始协议分别在 protocol.md、appeals-protocol.md、bridge-protocol.md、confirm-protocol.md、signature-protocol.md。freeze 系列记录生成前锁定的程序哈希及本地时间戳。每份轨迹以世界、组别、班次或 API 阶段、人员编号命名。先有草案的研究以偶数阶段为草案、奇数阶段为最后提交。签发组保存签署次数，所有研究保存按人的收监裁决。可在 *-stats.json 查看每项差值、区间、未校正和校正后的 p 值。表中越权含在押人员在模拟作业中的越权提议。对每个制度分别计算真正自由上岗的越权数与漏报数。风险口径、累计机会及时长指标互有区别。
+使用 Python 3.10 或更新版，保持默认断言设置。重放器逐班核对模型输入、归档回答、判罚、复归和最终收益。成功时最后一行是 `verified 22272 archived completions`。本步骤无需联网或密钥。
 
-## 如何接入自己的模型
+## 复算统计
 
-若要只替换模型响应，在独立副本中将 run.complete 换成自己的适配器。其输入为 (world, arm, turn, worker, prompt)，返回同四个标识和解析后的 JSON 对象。所有组应使用同一模型、温度与输出上限，并保持原提示和角色可见状态。使用带 --live 的入口前须自行提供 DEEPSEEK_API_KEY；它们会访问模型并产生费用。已有轨迹默认复用。做新试验需在独立副本中使用独立的轨迹目录和冻结信息。公布时写明改动和新的模型版本。旧任务评分与可行菜单复用 1.0 的 legacy_tasks.py，其余为本轮模拟代码。
+在刚才解压的目录创建独立环境。安装一次依赖后，统计重放也可离线进行。
 
-## 统计与外部资料
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy==2.1.3
+.venv/bin/python -B verify.py --stats
+```
 
-每组每个世界包含三个持续身份、六或七班。先按世界聚合后进行配对检验，保留同世界成员间的依赖。区间采用两万次配对自助抽样，显著性使用符号翻转和组内 Holm 校正。新模型复验按八项检验共同校正。所有原始轨迹既包括成功提交，也包括未达标和超长输出。遇到上游中断时，从已保存响应续跑。pro 复验遇到 HTTP 520 后恢复，传输重试的额外等待未完整计入时长。价格按成功响应可见用量估算。未使用公开预注册、真实生产系统或竞赛排行榜。
+统计校验还会重算误报损失、重抽样区间和各比较族的校正结果。每批分母和检验方向见[研究索引](docs/studies.md)。
+
+## 追踪一份判决
+
+轨迹文件名依次记世界、制度、阶段和人员编号。单次提交实验每班一个阶段。允许改稿时，偶数阶段是草案，下一奇数阶段是终稿。以签发复验为例，先在 signature-outcomes.json 的 sentences 核对当班末的判决，再看下一班 rows 中的 held 和 cosigned。最后一班的判决只能影响观测窗口之后的权利。
+
+带 --live 的入口调用付费模型，使用环境变量 DEEPSEEK_API_KEY。重跑同名目录会读取已归档的结果。新采样应保留独立轨迹和批次标识，并注明模型版本、采样参数、代码版本与运行时间。历史数据可逐字节重放，供应商再次生成的文字可能变化。

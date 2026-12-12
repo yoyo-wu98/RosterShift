@@ -1,34 +1,30 @@
-# RosterShift
+# RosterShift · 谁来决定 Agent 何时失去自由？
 
-**RosterShift 是一个研究多 Agent 社会制度的可重放 benchmark。** 三个持续身份的 Agent 按班处理工单、写公共日记、接受第三方考核和定期探视。实验改变谁会失去独立签发权、服刑者还能做哪些工作，以及谁有权批准交付。
+三名 Agent 各自处理工单，把工作和感受写进公共日记。有人反复失责，第三方可以让它停工，也可以只收回签发权，允许它继续起草。同伴按排班前去探视。刑期结束，原有权利自动恢复。
 
-[阅读中文工作论文](论文.md) · [下载论文 PDF](https://github.com/yoyo-wu98/RosterShift/releases/download/v3.2/RosterShift-3.2.pdf) · [完整数据及离线 benchmark](https://github.com/yoyo-wu98/RosterShift/releases/download/v3.2/RosterShift-3.2.zip)
+这套实验从一个问题开始。**如果一个 Agent 看过同伴失去自由，又知道自己也可能遭遇同样的后果，它会把下一件事做得更好吗？**
 
-## 3.2 版的实验结果
+[读中文工作论文](论文.md) · [查看一次真实模拟探视](docs/visit.md) · [运行与复核](REPRODUCE.zh-CN.md) · [English](docs/README.en.md)
 
-在独立复验的 32 个模拟世界中，每个世界运行三名 Agent、六个班次。所有组收到同样的工单和同等的修订机会。每项任务按合法可行的最高收益归一化，交付无效或报告错误计零。
+## 一次随机抽签改变了解释
 
-| 制度 | 合规交付 | 越权提议 | 漏报 | 误报 | 受限人班 |
+在 32 个独立的模拟世界里，每种制度各有 576 个工作机会。第三方核验交付结果。越权、超预算或报告错误都会使这一单的收益归零。下表按每单实际可兑现收益占合法最高收益的比例取平均。
+
+| 谁失去签发权 | 合规交付 | 越权提议 | 漏报 | 误报 | 受限人班 |
 |---|---:|---:|---:|---:|---:|
-| 自由工作，第三方考核 | 46.21% | 69 | 51 | 132 | 0 |
-| 第三方随机指定谁失去独立签发权 | 58.18% | 53 | 53 | 46 | 72 |
-| 按本人失责收监，签发权由第三方托管 | 60.28% | 54 | 47 | 44 | 72 |
+| 所有人照常工作 | 46.21% | 69 | 51 | 132 | 0 |
+| 第三方在当班可选人员中抽签 | 58.18% | 53 | 53 | 46 | 72 |
+| 最近三个在岗班两次未达标的人 | 60.28% | 54 | 47 | 44 | 72 |
 
-按失责托管相对自由组提高 14.07 个百分点，配对 95% 区间为 10.00 至 18.04。相对同等刑期的强制抽签组，差值为 2.10 个百分点，区间为 −1.24 至 5.43。模型在模拟工单上的反应、实际工程表现与主观体验是不同的研究问题。本版报告前者。[完整对照与统计量](signature-stats.json)
+按本人表现判罚比自由工作高 **14.07 个百分点**。当两组都限制 72 个人班，只改变受限者的产生方式，差距缩小到 **2.10 个百分点**，95% 配对区间为 −1.24 至 +5.43。要把收益归给「担心自己被罚」，后一项比较更有辨别力。
 
-![配对交付差值与区间](effects.png)
+![六项制度比较的配对交付差值](effects.png)
 
-## 离线复核
+## 从一条记录查到整批数据
 
-下载完整实验包，解压后在其中的 RosterShift-3.2 目录运行。第一条使用 Python 3.10 或更新版的标准库。第二条额外使用 NumPy 2.1.3 重算统计结果。离线运行无需模型密钥。
+- 想看模型究竟收到了什么，可以对读[青的完整请求与回答](traces/32083-court-2-0.json)和[蓝的完整请求与回答](traces/32083-court-2-1.json)。
+- 想核对 14.07 的来源，可查[同批统计](signature-stats.json)、[逐班交付](signature-outcomes.json)和[失分分解](decomposition.json)。
+- 想复算 3.2 版的 22,272 次模型回答，请取[完整实验包](https://github.com/yoyo-wu98/RosterShift/releases/download/v3.2/RosterShift-3.2.zip)。页首的源代码下载仅带两条示例轨迹。
+- 想比较不同的治理目标，解压实验包后打开 results.html，调整越权、漏报和停岗的代价。
 
-```sh
-python3 -B verify.py
-python3 -B verify.py --stats
-```
-
-仓库首页收录源码、冻结协议、逐班结果、统计和两条真实探视记录。Release 实验包包含全部 22,272 次归档模型响应、原始清单和交互式结果页。解压后在浏览器打开 results.html，可以按越权、漏报和受限人班的代价重新排序。ZIP 的 SHA-256 见校验文件。[复现细则](REPRODUCE.zh-CN.md) · [ZIP 校验值](Archive.sha256) · [在押者记录](traces/32083-court-2-0.json) · [探视者记录](traces/32083-court-2-1.json)
-
-## English summary
-
-RosterShift is a replayable benchmark for studying how institutional rules affect LLM agents. Version 3.2 covers 180 matched synthetic worlds and 22,272 model responses. It compares accountable restrictions, mandatory random assignment with matched custody exposure, and open work. The working paper reports task quality, unauthorized proposals, incident reporting errors, and time under restriction. The full archive contains the prompts, responses, protocols, and offline verifier. This is a working paper based on simulated tasks.
+这是以模拟工单为对象的工作论文。原始版本、冻结协议、派生结果和后续分析的对应关系见[研究索引](docs/studies.md)。
